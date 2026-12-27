@@ -13,7 +13,7 @@ jobs:
       matrix:
         include:
           - { name: Windows, os: windows-latest, file: '*-Setup.exe' }
-          - { name: Mac M1, os: macos-14, file: '*-arm64.dmg' }
+          - { name: Mac M1, os: macos-latest, file: '*-arm64.dmg' }
     name: ${{ matrix.name }}
     runs-on: ${{ matrix.os }}
     timeout-minutes: 60
