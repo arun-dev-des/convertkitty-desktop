@@ -1,0 +1,9 @@
+node_modules/
+dist/
+release/
+tools/
+try/run/
+results/
+.DS_Store
+*.log
+.cache/

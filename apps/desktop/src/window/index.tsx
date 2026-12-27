@@ -1,0 +1,7 @@
+import '@fontsource-variable/figtree';
+import { createRoot } from 'react-dom/client';
+import { App } from './App.tsx';
+import './styles.css';
+
+document.documentElement.dataset.platform = window.kitty.platform;
+createRoot(document.getElementById('root')!).render(<App />);

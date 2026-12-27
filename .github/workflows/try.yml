@@ -1,0 +1,51 @@
+# Installs a release (drafts too) on real computers of each kind and converts sample files with it. Started by hand.
+name: Try the app
+on:
+  workflow_dispatch:
+    inputs:
+      tag: { description: Release to try, required: true, default: v1.0.0 }
+permissions:
+  contents: write # to read a draft release
+jobs:
+  try:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Windows, os: windows-latest, file: '*-Setup.exe' }
+          - { name: Mac M1, os: macos-14, file: '*-arm64.dmg' }
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 60
+    defaults: { run: { shell: bash } }
+    env: { GH_TOKEN: '${{ github.token }}' }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - run: mkdir try/run && cd try/run && npm init -y >/dev/null && npm install --no-audit --no-fund playwright-core@1.64.0 && cp -r node_modules ..
+      - run: gh release download "${{ inputs.tag }}" -R "${{ github.repository }}" -p "${{ matrix.file }}" -D download && ls -l download
+      - name: Install (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $f = (Get-ChildItem download/*.exe).FullName
+          Start-Process $f -ArgumentList '/S' -Wait
+          $app = "$env:LOCALAPPDATA\Programs\ConvertKitty\ConvertKitty.exe"
+          if (!(Test-Path $app)) { Get-ChildItem "$env:LOCALAPPDATA\Programs" -Depth 1; throw 'not installed' }
+          "APP=$app" >> $env:GITHUB_ENV
+      - name: Install (Mac)
+        if: runner.os == 'macOS'
+        run: |
+          uname -m; sw_vers -productVersion
+          xattr -w com.apple.quarantine "0081;00000000;Safari;" download/*.dmg
+          spctl -a -vv -t open --context context:primary-signature download/*.dmg
+          hdiutil attach -nobrowse -mountpoint /tmp/kitty download/*.dmg >/dev/null
+          cp -R /tmp/kitty/ConvertKitty.app /Applications/
+          spctl -a -vv -t exec /Applications/ConvertKitty.app
+          codesign --verify --deep --strict /Applications/ConvertKitty.app && xcrun stapler validate /Applications/ConvertKitty.app
+          echo "APP=/Applications/ConvertKitty.app/Contents/MacOS/ConvertKitty" >> "$GITHUB_ENV"
+      - run: node try/try.mjs "$APP" results
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: 'results-${{ matrix.name }}', path: "results/out\nresults/*.json\nresults/window.png", retention-days: 7 }

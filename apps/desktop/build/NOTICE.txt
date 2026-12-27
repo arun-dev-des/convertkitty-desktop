@@ -1,0 +1,63 @@
+ConvertKitty converts with the programs and libraries below. Each is the work of its own makers and keeps its own licence; the full texts are
+in the "tools" folder of the app, beside each program. They are unchanged, apart from what is said here. Parts that ConvertKitty never uses
+(help, sample files, other languages, a grammar checker) are left out, and their signatures were made again after that.
+
+SEPARATE PROGRAMS, IN THE "tools" FOLDER
+
+LibreOffice 26.2.7 (documents, spreadsheets, presentations), MPL-2.0 and others
+  https://www.libreoffice.org   Source code: https://download.documentfoundation.org/libreoffice/src/26.2.7/
+
+Inkscape 1.4.4 (drawings), GPL-2.0-or-later
+  https://inkscape.org   Source code: https://inkscape.org/release/1.4.4/source/
+  Changed: in share/inkscape/extensions/dxf_outlines.py two values are now set before they are first read, so that every drawing can be
+  saved as DXF. The changed file is itself the source code.
+
+calibre 9.21.0 (e-books), GPL-3.0
+  https://calibre-ebook.com   Source code: https://download.calibre-ebook.com/9.21.0/
+
+FontForge 2025-10-09 (fonts), GPL-3.0-or-later and BSD-3-Clause
+  https://fontforge.org   Source code: https://github.com/fontforge/fontforge/releases
+  Built for the Mac without its window (the licences of the libraries it uses: tools/python/lib/fontforge/licences). On Windows it is MSYS2's
+  build: https://packages.msys2.org/base/mingw-w64-fontforge
+
+pandoc 3.15 (text formats), GPL-2.0-or-later
+  https://pandoc.org   Source code: https://github.com/jgm/pandoc/releases/tag/3.15
+
+Ghostscript 10.08.0 (PostScript, EPS), AGPL-3.0
+  https://ghostscript.com   Source code: https://github.com/ArtifexSoftware/ghostpdl-downloads/releases
+MuPDF 1.28.7 (PDF, XPS), AGPL-3.0
+  https://mupdf.com   Source code: https://mupdf.com/downloads/archive/
+Poppler (PDF), GPL-2.0-or-later   https://poppler.freedesktop.org
+DjVuLibre (DjVu), GPL-2.0-or-later   https://djvu.sourceforge.net
+libjxl (JPEG XL), BSD-3-Clause   https://github.com/libjxl/libjxl
+  These five, and the libraries they load, are builds of conda-forge (on Windows DjVuLibre is MSYS2's). Exact versions and sources:
+  tools/unix/licences/LIST.txt
+
+FFmpeg 9.1 (video and sound), GPL-3.0-or-later
+  https://ffmpeg.org   Source code: https://ffmpeg.org/releases/
+  Built for the Mac by https://ffmpeg.martin-riedl.de (https://git.martin-riedl.de/ffmpeg/build-script), for Windows by https://www.gyan.dev/ffmpeg/builds
+
+7-Zip 26.06 (archives), LGPL-2.1-or-later with the unRAR restriction: its code may not be used to make a program that creates RAR archives
+  Source code: https://github.com/ip7z/7zip
+
+LibRaw 0.22.3 (camera files), LGPL-2.1 or CDDL-1.0
+  https://www.libraw.org   Source code: https://www.libraw.org/data/LibRaw-0.22.3.tar.gz
+
+libeot 0.01 (old web fonts), MPL-2.0, with a small program of ours around it
+  Source code: https://github.com/umanwizard/libeot
+
+Python 3.12 (PSF-2.0), https://www.python.org, built by https://github.com/astral-sh/python-build-standalone, with these packages from
+https://pypi.org, where the source code of each is:
+  PyMuPDF and PyMuPDF4LLM (AGPL-3.0), pdf2docx (MIT), pyhwp (AGPL-3.0-or-later), python-docx, python-pptx, openpyxl, XlsxWriter (MIT),
+  NumPy, lxml (BSD-3-Clause), OpenCV (Apache-2.0), Pillow (MIT-CMU), fontTools (MIT), cryptography (Apache-2.0 or BSD-3-Clause),
+  acefile (BSD-2-Clause) and what these need. Their licences are in tools/python, in the folders that end in "dist-info".
+  The small programs that use them are in the app as source code, in dist/py, and may be used under the AGPL-3.0.
+
+INSIDE THE APP
+
+Electron (MIT) and Chromium (BSD and others): https://github.com/electron/electron
+ImageMagick, as @imagemagick/magick-wasm (Apache-2.0, ImageMagick licence): https://github.com/dlemstra/magick-wasm
+oxipng, as @jsquash/oxipng (MIT, Apache-2.0): https://github.com/jamsinclair/jSquash
+VTracer (MIT, Apache-2.0): https://github.com/visioncortex/vtracer
+React (MIT): https://github.com/facebook/react
+Figtree typeface (OFL-1.1): https://github.com/erikdkennedy/figtree

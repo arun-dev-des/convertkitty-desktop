@@ -1,0 +1,17 @@
+# pyhwp reads Hangul (HWP 5) documents, the format of Hangul 2002 and later, and writes them as ODT (LibreOffice reads only HWP 3).
+# It is installed into the document tools' venv in a step of its own (ERR-0046): pyhwp has no wheel, so its pinned source is built
+# there (pure Python, no compiler). Everything else is a wheel, pinned like requirements-documents.txt. lxml comes from that file.
+# six is used by pyhwp without being listed by it. pyhwp is AGPL, installed unmodified and run as a separate process.
+# To update: `pip download --no-deps` the new versions (pyhwp with --no-binary=:all:, the rest --only-binary=:all:) and hash the files.
+pyhwp==0.1b15 \
+    --hash=sha256:85146a1d0ef2a4bd356b2f15f78d172fbe85f9f1fc8c2d8d2a9f65ed23113328
+olefile==0.47 \
+    --hash=sha256:543c7da2a7adadf21214938bb79c83ea12b473a4b6ee4ad4bf854e7715e13d1f
+six==1.17.0 \
+    --hash=sha256:4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274
+cryptography==50.0.2 \
+    --hash=sha256:9dab55f57c74c3cad24c323bacbbd04be4705ba6eb0d92e920b1fc4837ed5079
+cffi==2.1.1 \
+    --hash=sha256:34e261f78cb6ceaaa36f42f2613f4380d94d9c759a9c73c769ee6e0247364632
+pycparser==3.12 \
+    --hash=sha256:a076f3f489b39b43ed13563a1dafe42447445bec2e294154ec5c57fcdda4c85e
